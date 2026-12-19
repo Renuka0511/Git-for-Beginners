@@ -1,5 +1,4 @@
-const {test, expect} = require('@playwright/test');
-//const {expect} = require('../playwright.config');
+import {test , expect} from '@playwright/test'
 
 test ('Browser playwright test', async ({browser})=>
 {
@@ -12,7 +11,7 @@ await expect(page).toHaveTitle("Demo Web Shop");
 
 }
 );
-
+ 
 
 test ('Page playwright test', async ({page})=>
 {
