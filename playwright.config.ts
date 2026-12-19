@@ -1,6 +1,7 @@
-const {devices} = require('@playwright/test');
+// import { worker } from "node:cluster";
+import { defineConfig, devices } from "@playwright/test";
 
-const config = {
+export default defineConfig ( {
   testDir: './tests',
   timeout: 30 * 1000,
   expect: {
@@ -10,15 +11,27 @@ const config = {
   },
 
   reporter: 'html',
+  fullyParallel: true,
+  //worker:2,
+  
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     
-     browserName: 'chromium'
+     //browserName: 'chromium'
+     headless: true,
     
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     
   },
 
-};
+  projects: [
+    {
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'] },
 
-module.exports = config;
+    },
+  ],
+
+});
+
+//module.exports = config;
